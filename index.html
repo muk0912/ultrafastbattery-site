@@ -10,11 +10,11 @@
 <style>
 :root{--ground:#171B21;--ink-dim:#383E48;--ink-lit:#EEF3F4;--ink-muted:#8892A2;--cyan:#42C2CF;--card-bg:#1B2026;--card-border:#292F38}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{background-color:var(--ground);color:var(--ink-lit);font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth}
-body{background-color:var(--ground);color:var(--ink-lit);min-height:100vh;overflow-x:hidden}
+html{background:var(--ground);color:var(--ink-lit);font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{background:var(--ground);color:var(--ink-lit);min-height:100vh;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .page{max-width:1440px;margin:0 auto;padding:0 40px}
-.site-header{padding-top:24px;display:flex;align-items:center;justify-content:space-between;opacity:1;transition:opacity 500ms ease-out}
+.site-header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;opacity:1;transition:opacity 500ms ease-out;position:relative;z-index:10}
 .js-ready .site-header{opacity:0}
 .js-ready .site-header.is-visible{opacity:1}
 .brand{display:inline-flex;align-items:center;gap:14px;min-height:40px}
@@ -27,9 +27,7 @@ a{color:inherit;text-decoration:none}
 .ext-arrow{display:inline-block;margin-left:4px;font-weight:400;transition:transform 180ms ease-out}
 .header-link:hover .ext-arrow{transform:translate(2px,-2px)}
 .screen{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 0}
-.screen-hero{min-height:832px}
-.screen-cell,.screen-tests{min-height:768px;padding:112px 0}
-.screen-flight{min-height:768px;padding:96px 0}
+.screen-tests{min-height:768px;padding:112px 0}
 .screen-apps{min-height:700px;padding:96px 0}
 .screen-plant{min-height:656px;padding:96px 0}
 .screen-end{min-height:432px}
@@ -40,6 +38,12 @@ a{color:inherit;text-decoration:none}
 .js-ready .word{color:var(--ink-dim);transition:color 320ms ease-out}
 .js-ready .word.is-lit{color:var(--ink-lit)}
 .js-ready .body-copy .word.is-lit{color:var(--ink-muted)}
+.full-panel{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:820px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 40px;overflow:hidden;border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);background:var(--card-bg)}
+.full-panel--hero{min-height:832px}
+.panel-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;pointer-events:none}
+.panel-scrim{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(23,27,33,.55) 0%,rgba(23,27,33,.92) 100%);pointer-events:none}
+.panel-inner{position:relative;z-index:2;max-width:1040px;width:100%;display:flex;flex-direction:column;align-items:center}
+.panel-label{position:absolute;right:28px;bottom:24px;z-index:3;font-size:13px;line-height:18px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted);background:rgba(23,27,33,.72);border:1px solid var(--card-border);border-radius:4px;padding:4px 10px}
 .spec-list{margin-top:72px;width:100%;max-width:720px;border-top:1px solid var(--card-border);text-align:left}
 .spec-row{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid var(--card-border)}
 .spec-label{font-size:20px;line-height:28px;font-weight:400;letter-spacing:-.35px;color:var(--ink-muted)}
@@ -48,27 +52,27 @@ a{color:inherit;text-decoration:none}
 .metric{display:flex;flex-direction:column;align-items:center}
 .metric-value{font-size:72px;line-height:78px;font-weight:300;letter-spacing:-2px;color:var(--ink-lit)}
 .metric-caption{margin-top:20px;font-size:16px;line-height:22px;font-weight:400;letter-spacing:-.2px;color:var(--ink-muted);max-width:280px}
-.video-block{width:100%;max-width:1280px;display:flex;flex-direction:column;align-items:center}
-.video-box{width:100%;aspect-ratio:1280/616;background-color:var(--card-bg);border:1px solid var(--card-border);border-radius:6px;display:block;object-fit:cover}
-.video-caption{margin-top:24px;font-size:16px;line-height:22px;font-weight:400;letter-spacing:-.2px;color:var(--ink-muted);max-width:680px}
+.flight-highlight{font-size:56px;line-height:66px;font-weight:300;letter-spacing:-1.5px;color:var(--ink-lit);max-width:920px}
 .apps-list{display:flex;flex-direction:column;align-items:center;gap:28px;max-width:1040px}
 .app-line{font-size:56px;line-height:67px;font-weight:300;letter-spacing:-1.5px;color:var(--ink-lit)}
 .plant-lines{margin-top:72px;width:100%;max-width:960px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .plant-item{padding-top:24px;border-top:1px solid var(--card-border);font-size:20px;line-height:28px;font-weight:400;letter-spacing:-.35px;color:var(--ink-muted)}
-.cta-link{margin-top:24px;font-size:20px;line-height:28px;font-weight:400;letter-spacing:-.35px;color:var(--cyan);position:relative;display:inline-flex;align-items:center;min-height:40px;transition:color 180ms ease-out}
-.cta-link::after{content:'';position:absolute;left:0;bottom:4px;width:100%;height:1px;background-color:var(--cyan);transform:scaleX(0);transform-origin:left center;transition:transform 220ms ease-out}
+.cta-link{margin-top:24px;font-size:20px;line-height:28px;font-weight:400;letter-spacing:-.35px;color:var(--cyan);position:relative;display:inline-flex;align-items:center;min-height:40px}
+.cta-link::after{content:'';position:absolute;left:0;bottom:4px;width:100%;height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:left center;transition:transform 220ms ease-out}
 .cta-link:hover::after,.cta-link:focus-visible::after{transform:scaleX(1)}
 .site-footer{height:112px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:20px;font-weight:400;letter-spacing:-.1px;color:var(--ink-muted)}
 @media (max-width:760px){
 .page{padding:0 20px}
-.site-header{padding-top:20px;flex-direction:column;gap:8px}
+.site-header{padding:20px 0}
 .brand{gap:10px}
 .wordmark{font-size:24px;line-height:30px}
 .header-nav{gap:14px}
 .header-link{font-size:14px;line-height:20px}
 .screen{min-height:auto;padding:80px 0}
-.screen-hero{min-height:75vh;padding:96px 0}
+.full-panel{min-height:620px;padding:96px 20px}
+.full-panel--hero{min-height:75vh;padding:96px 20px}
 .display{font-size:40px;line-height:46px;letter-spacing:-1px}
+.flight-highlight{font-size:32px;line-height:40px;letter-spacing:-.8px}
 .body-copy{font-size:16px;line-height:24px}
 .spec-list{margin-top:48px}
 .spec-row{flex-direction:column;align-items:flex-start;gap:4px;padding:16px 0}
@@ -100,20 +104,32 @@ html{scroll-behavior:auto}
   </nav>
 </header>
 <main>
-  <section class="screen screen-hero" aria-label="Opening">
-    <h1 class="display display-opening" data-lit-onload>Charge forward.</h1>
-    <p class="body-copy hero-sub" data-lit-onload>High-energy pouch cells for drones, designed and built in India.</p>
+  <section class="full-panel full-panel--hero" aria-label="Opening">
+    <img class="panel-bg" src="assets/sunset.jpg" alt="Illustration of a drone hovering at sunset over a hillside">
+    <div class="panel-scrim" aria-hidden="true"></div>
+    <div class="panel-inner">
+      <h1 class="display display-opening" data-lit-onload>Charge forward.</h1>
+      <p class="body-copy hero-sub" data-lit-onload>High-energy pouch cells for drones, designed and built in India.</p>
+    </div>
+    <span class="panel-label">Illustration</span>
   </section>
-  <section class="screen screen-cell" id="cell" aria-label="Cell specifications">
-    <h2 class="display" data-lit-scroll>30 Ah lithium pouch cell</h2>
-    <dl class="spec-list">
-      <div class="spec-row"><dt class="spec-label">Energy density</dt><dd class="spec-value">350+ Wh/kg</dd></div>
-      <div class="spec-row"><dt class="spec-label">Continuous discharge</dt><dd class="spec-value">5C</dd></div>
-      <div class="spec-row"><dt class="spec-label">Pulse discharge</dt><dd class="spec-value">10C, up to 3 s</dd></div>
-      <div class="spec-row"><dt class="spec-label">Discharge temperature</dt><dd class="spec-value">−20 to 60 °C</dd></div>
-      <div class="spec-row"><dt class="spec-label">Size</dt><dd class="spec-value">11 × 75 × 175 mm</dd></div>
-    </dl>
+
+  <section class="full-panel" id="cell" aria-label="Cell specifications">
+    <img class="panel-bg" src="assets/pouch.jpg" alt="Illustration of pouch cells lined up on a dark laboratory bench">
+    <div class="panel-scrim" aria-hidden="true"></div>
+    <div class="panel-inner">
+      <h2 class="display" data-lit-scroll>30 Ah lithium pouch cell</h2>
+      <dl class="spec-list">
+        <div class="spec-row"><dt class="spec-label">Energy density</dt><dd class="spec-value">350+ Wh/kg</dd></div>
+        <div class="spec-row"><dt class="spec-label">Continuous discharge</dt><dd class="spec-value">5C</dd></div>
+        <div class="spec-row"><dt class="spec-label">Pulse discharge</dt><dd class="spec-value">10C, up to 3 s</dd></div>
+        <div class="spec-row"><dt class="spec-label">Discharge temperature</dt><dd class="spec-value">−20 to 60 °C</dd></div>
+        <div class="spec-row"><dt class="spec-label">Size</dt><dd class="spec-value">11 × 75 × 175 mm</dd></div>
+      </dl>
+    </div>
+    <span class="panel-label">Illustration</span>
   </section>
+
   <section class="screen screen-tests" id="tests" aria-label="Third-party tests">
     <h2 class="display" data-lit-scroll>Third-party test of 30 Ah cells.</h2>
     <div class="test-metrics">
@@ -123,9 +139,16 @@ html{scroll-behavior:auto}
       <div class="metric"><span class="metric-value" data-lit-scroll>92.8%</span><span class="metric-caption">capacity retained after 110 cycles at 5C, checked at 0.2C</span></div>
     </div>
   </section>
-  <section class="screen screen-flight" aria-label="In flight">
-    <p class="display" data-lit-scroll>~75% increase in flight time when tested by a prominent Indian drone OEM.</p>
+
+  <section class="full-panel" aria-label="Flight time">
+    <img class="panel-bg" src="assets/valley.jpg" alt="Illustration of a drone flying over a mountain valley at sunset">
+    <div class="panel-scrim" aria-hidden="true"></div>
+    <div class="panel-inner">
+      <p class="flight-highlight" data-lit-scroll>~75% increase in flight time when tested by a prominent Indian drone OEM.</p>
+    </div>
+    <span class="panel-label">Illustration</span>
   </section>
+
   <section class="screen screen-apps" aria-label="Applications">
     <div class="apps-list">
       <p class="app-line" data-lit-scroll>Survey and surveillance.</p>
@@ -133,6 +156,7 @@ html{scroll-behavior:auto}
       <p class="app-line" data-lit-scroll>Heavy-lift and defence.</p>
     </div>
   </section>
+
   <section class="screen screen-plant" id="plant" aria-label="Plant">
     <h2 class="display" data-lit-scroll>Made in Nagpur.</h2>
     <div class="plant-lines">
@@ -141,6 +165,7 @@ html{scroll-behavior:auto}
       <p class="plant-item">Coin cell and pouch cell line.</p>
     </div>
   </section>
+
   <section class="screen screen-end" aria-label="Contact">
     <h2 class="display" data-lit-scroll>Talk to us about cells.</h2>
     <a href="mailto:office@v5ideas.com" class="cta-link">Contact us</a>
@@ -154,42 +179,45 @@ html{scroll-behavior:auto}
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.documentElement.classList.add('js-ready');
     function wrapWords(el) {
-      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), nodes = [], node;
-      while ((node = walker.nextNode())) { if (node.nodeValue && node.nodeValue.trim().length > 0) nodes.push(node); }
-      nodes.forEach(function (textNode) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false), nodes = [], n;
+      while ((n = walker.nextNode())) { if (n.nodeValue && n.nodeValue.trim().length) nodes.push(n); }
+      nodes.forEach(function (t) {
         var frag = document.createDocumentFragment();
-        textNode.nodeValue.split(/(\s+)/).forEach(function (part) {
+        t.nodeValue.split(/(\s+)/).forEach(function (part) {
           if (!part) return;
           if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); }
-          else { var span = document.createElement('span'); span.className = 'word'; span.textContent = part; frag.appendChild(span); }
+          else { var s = document.createElement('span'); s.className = 'word'; s.textContent = part; frag.appendChild(s); }
         });
-        textNode.parentNode.replaceChild(frag, textNode);
+        t.parentNode.replaceChild(frag, t);
       });
       return Array.prototype.slice.call(el.querySelectorAll('.word'));
     }
-    var header = document.querySelector('.site-header'), openingWords = [];
-    Array.prototype.forEach.call(document.querySelectorAll('[data-lit-onload]'), function (el) { openingWords = openingWords.concat(wrapWords(el)); });
+    var header = document.querySelector('.site-header');
+    var openingWords = [];
+    Array.prototype.slice.call(document.querySelectorAll('[data-lit-onload]')).forEach(function (el) { openingWords = openingWords.concat(wrapWords(el)); });
     requestAnimationFrame(function () {
       if (header) header.classList.add('is-visible');
-      openingWords.forEach(function (word, idx) { setTimeout(function () { word.classList.add('is-lit'); }, 220 + idx * 110); });
+      openingWords.forEach(function (w, i) { setTimeout(function () { w.classList.add('is-lit'); }, 220 + i * 110); });
     });
     var blocks = Array.prototype.slice.call(document.querySelectorAll('[data-lit-scroll]')).map(function (el) { return { el: el, words: wrapWords(el) }; });
-    function updateScroll() {
+    function update() {
       var vh = window.innerHeight || document.documentElement.clientHeight;
       var startY = vh * 0.88, endY = vh * 0.36, span = startY - endY;
-      blocks.forEach(function (block) {
-        var rect = block.el.getBoundingClientRect();
-        var progress = Math.max(0, Math.min(1, (startY - (rect.top + rect.height * 0.5)) / span));
-        if (window.scrollY + vh >= document.documentElement.scrollHeight - 4) progress = 1;
-        var lit = Math.round(progress * block.words.length);
-        for (var i = 0; i < block.words.length; i++) block.words[i].classList.toggle('is-lit', i < lit);
+      var atEnd = (window.pageYOffset + vh) >= (document.documentElement.scrollHeight - 4);
+      blocks.forEach(function (b) {
+        var r = b.el.getBoundingClientRect();
+        var p = (startY - (r.top + r.height * 0.5)) / span;
+        if (p < 0) p = 0;
+        if (p > 1 || atEnd) p = 1;
+        var lit = Math.round(p * b.words.length);
+        for (var i = 0; i < b.words.length; i++) { if (i < lit) b.words[i].classList.add('is-lit'); else b.words[i].classList.remove('is-lit'); }
       });
     }
     var ticking = false;
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { updateScroll(); ticking = false; }); } }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); ticking = false; }); } }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
-    updateScroll();
+    update();
   } catch (e) { document.documentElement.classList.remove('js-ready'); }
 })();
 </script>
